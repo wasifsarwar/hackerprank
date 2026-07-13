@@ -247,21 +247,28 @@ button:disabled {
 .app-shell {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   background: var(--bg);
 }
 
 .problem-rail {
-  position: sticky;
-  top: 0;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 11px;
-  height: 100vh;
-  overflow: auto;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 12px 14px 0;
   border-right: 1px solid var(--line);
   background: var(--rail-bg);
+}
+
+.problem-rail > * {
+  flex: 0 0 auto;
+  min-width: 0;
 }
 
 .brand {
@@ -466,6 +473,7 @@ button:disabled {
 
 .problem-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
 }
 
@@ -496,6 +504,7 @@ button:disabled {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  overflow: hidden;
   padding: 7px 10px;
   border-radius: 8px;
   color: inherit;
@@ -524,6 +533,11 @@ button:disabled {
   background: var(--success-soft);
   font-size: 0.6rem;
   font-weight: 800;
+}
+
+/* Unsolved rows keep the slot so titles align across the list. */
+.solved-check.unsolved {
+  visibility: hidden;
 }
 
 .problem-delete {
@@ -597,7 +611,8 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 8px -14px 0;
+  margin: auto -14px 0;
+  padding-top: 8px;
   padding: 10px 14px;
   border-top: 1px solid var(--line);
   background: var(--glass);
@@ -649,12 +664,13 @@ button:disabled {
   display: grid;
   grid-template-rows: 52px auto minmax(0, 1fr);
   min-width: 0;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
   background: var(--bg);
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
   z-index: 10;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -853,7 +869,9 @@ button:disabled {
   grid-template-columns: minmax(470px, 0.98fr) minmax(560px, 1.02fr);
   align-items: stretch;
   min-width: 0;
-  min-height: calc(100vh - 130px);
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
   padding: 0;
   gap: 0;
   background: var(--bg);
@@ -862,10 +880,12 @@ button:disabled {
 .statement,
 .coding-panel {
   min-width: 0;
+  min-height: 0;
 }
 
 .statement {
-  min-height: calc(100vh - 130px);
+  height: 100%;
+  overflow-y: auto;
   padding: 0 24px 28px;
   border: 0;
   border-right: 1px solid var(--line);
@@ -876,7 +896,7 @@ button:disabled {
 
 .statement-tabs {
   position: sticky;
-  top: 52px;
+  top: 0;
   z-index: 2;
   display: flex;
   gap: 22px;
@@ -1386,10 +1406,9 @@ pre {
 
 .coding-panel {
   display: grid;
-  grid-template-rows: auto minmax(370px, 50vh) minmax(230px, 1fr);
-  align-content: start;
+  grid-template-rows: auto minmax(0, 1.3fr) minmax(180px, 1fr);
   overflow: hidden;
-  min-height: calc(100vh - 130px);
+  height: 100%;
   border: 0;
   border-radius: 0;
   background: var(--panel);
@@ -1506,7 +1525,7 @@ pre {
   width: 100%;
   min-width: 0;
   height: 100%;
-  min-height: 340px;
+  min-height: 0;
   background: var(--editor);
   border-bottom: 1px solid #202b27;
 }
@@ -2062,8 +2081,28 @@ pre {
 }
 
 @media (max-width: 1320px) {
+  /* Stacked panes cannot share a fixed frame; fall back to document flow. */
   .app-shell {
     grid-template-columns: 224px minmax(0, 1fr);
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .problem-rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .app-main {
+    height: auto;
+    overflow: visible;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
   }
 
   .generation-composer {
@@ -2083,10 +2122,26 @@ pre {
 
   .workspace {
     grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .statement {
+    height: auto;
+    overflow: visible;
+  }
+
+  .statement-tabs {
+    top: 52px;
   }
 
   .coding-panel {
+    height: auto;
     grid-template-rows: auto minmax(430px, 58vh) auto;
+  }
+
+  .code-editor-shell {
+    min-height: 340px;
   }
 }
 

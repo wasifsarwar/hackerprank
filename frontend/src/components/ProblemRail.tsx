@@ -118,7 +118,9 @@ export function ProblemRail({
                 <span aria-label="Solved" className="solved-check" title="Solved">
                   ✓
                 </span>
-              ) : null}
+              ) : (
+                <span aria-hidden="true" className="solved-check unsolved" />
+              )}
               <span className="problem-item-title">{item.title}</span>
               <small className={`diff-badge ${item.difficulty.toLowerCase()}`}>{item.difficulty}</small>
             </button>
