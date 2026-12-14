@@ -81,7 +81,7 @@ The final response should include:
 Run the smallest useful checks for the change:
 
 - Backend change: `cd backend && mvn test`
-- Frontend change: `cd frontend && npm run build`
+- Frontend change: `cd frontend && npm ci && npm audit --audit-level=high && npm run build`. For editor changes also check the Compose smoke test, which loads Monaco with the default CDN blocked.
 - API change: add or update a focused backend test
 - Runner/sandbox change: verify timeout and cleanup behavior when practical
 - Container/CI change: build images or run the Docker Compose smoke path when local Docker tooling supports it

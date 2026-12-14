@@ -49,7 +49,11 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit
+        working-directory: frontend
+
+      - name: Audit frontend dependencies
+        run: npm audit --audit-level=high
         working-directory: frontend
 
       - name: Build frontend
@@ -84,6 +88,15 @@ jobs:
 
           docker compose logs
           exit 1
+
+      - name: Check that Monaco loads without its default CDN
+        run: |
+          timeout 45s google-chrome --headless --disable-gpu --no-first-run \
+            --user-data-dir="$RUNNER_TEMP/editor-profile" \
+            --host-resolver-rules="MAP cdn.jsdelivr.net ~NOTFOUND" \
+            --virtual-time-budget=15000 --dump-dom http://127.0.0.1:5173/ \
+            > "$RUNNER_TEMP/editor.html"
+          grep -q 'class="monaco-editor ' "$RUNNER_TEMP/editor.html"
 
       - name: Stop stack
         if: always()

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import Editor, { type Monaco, type OnMount } from "@monaco-editor/react";
+import type { OnMount } from "@monaco-editor/react";
+import { LocalEditor } from "./LocalEditor";
 import {
   fetchJavaLspCompletions,
   fetchJavaLspDiagnostics,
@@ -27,6 +28,8 @@ import {
   setJavaLspSignatureHelpProvider
 } from "../editorIntelligence";
 import { ResultsPanel } from "./ResultsPanel";
+
+type Monaco = typeof import("monaco-editor");
 
 interface CodingPanelProps {
   activeProblem: Problem;
@@ -325,7 +328,7 @@ export function CodingPanel({
       </div>
 
       <div className="code-editor-shell">
-        <Editor
+        <LocalEditor
           key={`${activeProblem.id}-${language}`}
           aria-label="Code editor"
           defaultLanguage={editorLanguages[language]}

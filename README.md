@@ -29,7 +29,7 @@ Prerequisites:
 
 - Java 21
 - Maven
-- Node.js 20+
+- Node.js 22.12 or newer on the Node 22 line, or Node 24
 - Docker Desktop, or another Docker-compatible runtime with the `docker` CLI and Compose v2
 - PostgreSQL through the included Docker setup
 
@@ -44,7 +44,7 @@ Frontend:
 
 ```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -197,8 +197,9 @@ Docker submissions run with no container network, memory/CPU/pid limits, dropped
 Pull requests run GitHub Actions checks for:
 
 - Backend tests with Java 21 and Maven
-- Frontend TypeScript/Vite build with Node.js 22
+- Frontend npm audit and TypeScript/Vite build with Node.js 22
 - A Docker Compose smoke test that builds and starts PostgreSQL, backend, and frontend containers
+- A headless Chrome check that the editor opens with its default CDN blocked. Vite bundles Monaco and its worker from the lockfile.
 
 Pushes to `main` run the same checks and then publish backend and frontend images to GitHub Container Registry:
 
