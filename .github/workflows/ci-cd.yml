@@ -34,6 +34,8 @@ jobs:
         run: |
           set -euo pipefail
           npm pkg set 'dependencies.vite=^8.4.3' 'dependencies.@vitejs/plugin-react=^6.3.1' 'dependencies.monaco-editor=^0.58.0'
+          npm view dompurify version
+          npm pkg set 'overrides.monaco-editor.dompurify=^3.4.19'
           npm install --package-lock-only --ignore-scripts --no-fund --no-audit
           npm update postcss nanoid source-map-js --package-lock-only --ignore-scripts --no-fund --no-audit
           sha256sum package.json package-lock.json
