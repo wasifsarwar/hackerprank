@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Monaco, OnMount } from "@monaco-editor/react";
+import type { OnMount } from "@monaco-editor/react";
 import { LocalEditor } from "./LocalEditor";
 import {
   fetchJavaLspCompletions,
@@ -28,6 +28,8 @@ import {
   setJavaLspSignatureHelpProvider
 } from "../editorIntelligence";
 import { ResultsPanel } from "./ResultsPanel";
+
+type Monaco = typeof import("monaco-editor");
 
 interface CodingPanelProps {
   activeProblem: Problem;

@@ -1,4 +1,4 @@
-import type { Monaco } from "@monaco-editor/react";
+type Monaco = typeof import("monaco-editor");
 
 let isConfigured = false;
 
