@@ -14,6 +14,37 @@ permissions:
   contents: read
 
 jobs:
+  resolve-lock:
+    name: Resolve frontend security updates
+    if: github.head_ref == 'codex/hackerprank-npm-security'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Resolve, verify and build
+        run: |
+          set -euo pipefail
+          npm pkg set 'dependencies.vite=^8.4.3' 'dependencies.@vitejs/plugin-react=^6.3.1' 'dependencies.monaco-editor=^0.58.0'
+          npm install --package-lock-only --ignore-scripts --no-fund --no-audit
+          npm update postcss nanoid source-map-js --package-lock-only --ignore-scripts --no-fund --no-audit
+          sha256sum package.json package-lock.json
+          tar czf /tmp/lockfiles.tar.gz package.json package-lock.json
+          base64 -w 900 /tmp/lockfiles.tar.gz | sed 's/^/LOCKPART /'
+          echo
+          npm ci --no-fund --no-audit
+          npm ls --depth=0
+          npm audit
+          npm run build
+
   backend-test:
     name: Backend tests
     runs-on: ubuntu-latest
