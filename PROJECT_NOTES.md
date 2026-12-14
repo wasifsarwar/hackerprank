@@ -1,6 +1,6 @@
 # HackerPrank Project Notes
 
-Last updated: 2026-06-03
+Last updated: 2026-12-14
 
 This is the living handoff file for HackerPrank. Future chats should read this first, then run `git status --short --branch`, then check `README.md` for setup commands.
 
@@ -46,6 +46,12 @@ The product roadmap now lives in `docs/PRODUCT_PLAN.md`. The current recommended
 - Repository: Git repo at `/Users/wasifsiddique/Desktop/hackerprank`
 - Main branch: `main`, used as the PR review target
 - Feature workflow: create `codex/<short-feature-name>` branches for feature work; do not commit features directly to `main`
+
+## Dependency maintenance
+
+Dependabot checks frontend npm packages, backend Maven dependencies, both Dockerfiles, and GitHub Actions weekly. The configuration in `.github/dependabot.yml` groups minor and patch updates within each ecosystem and keeps major updates separate. Each entry allows two open version PRs. GitHub's repository settings control grouped security updates independently of the weekly schedule and its PR limits.
+
+This keeps routine maintenance manageable while allowing security fixes to arrive sooner. After merge, check the first scheduled runs and review dependency PRs against the frontend, backend, and container checks that apply.
 
 ## Commit Map
 
