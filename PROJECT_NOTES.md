@@ -1,6 +1,6 @@
 # HackerPrank Project Notes
 
-Last updated: 2026-06-03
+Last updated: 2026-12-14
 
 This is the living handoff file for HackerPrank. Future chats should read this first, then run `git status --short --branch`, then check `README.md` for setup commands.
 
@@ -426,8 +426,8 @@ GitHub Actions workflow:
 
 - `.github/workflows/ci-cd.yml` runs on pull requests and pushes to `main`.
 - `backend-test` runs `mvn -B test` with Java 21.
-- `frontend-build` runs `npm ci` and `npm run build` with Node.js 22.
-- `compose-smoke` builds and starts the Compose stack, then curls backend and frontend endpoints.
+- `frontend-build` runs `npm ci`, `npm audit --audit-level=high` and `npm run build` with Node.js 22.
+- `compose-smoke` starts the Compose stack, checks HTTP endpoints and checks that Chrome renders Monaco without jsDelivr.
 - `publish-images` runs only on pushes to `main` and publishes backend/frontend images to GHCR.
 
 ## Persistence And Query Notes
@@ -977,6 +977,13 @@ Verification:
 - `npm run build` from `frontend`
 - `git diff --check`
 - Playwright DOM check that each tab mounts a distinct panel and updates `aria-selected`.
+
+## Frontend dependency security
+
+- The frontend uses Vite 8 and the matching React plugin 6. Use Node 22.12+ on the Node 22 line or Node 24. React stays on 18.
+- `LocalEditor` loads the locked Monaco build and editor worker on demand. This keeps the deployed editor on the audited dependency tree.
+- Monaco 0.58.0 pins DOMPurify 3.4.17. The scoped override selects a patched version. Remove it when a later Monaco release pins a safe version and the audit passes without it.
+- Verify with `npm ci`, `npm audit` and `npm run build` in `frontend/`, then check the Compose editor test. Keep Vite and its React plugin compatible when reviewing automated upgrades.
 
 ## How To Keep These Notes Useful
 
