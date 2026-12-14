@@ -7,7 +7,7 @@ COPY backend/pom.xml ./pom.xml
 COPY backend/src ./src
 RUN mvn -B -DskipTests package
 
-FROM eclipse-temurin:21-jdk-alpine
+FROM eclipse-temurin:25-jdk-alpine
 
 RUN apk add --no-cache python3
 
