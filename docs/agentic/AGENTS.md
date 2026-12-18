@@ -89,6 +89,12 @@ Run the smallest useful checks for the change:
 
 If a check is skipped, say why.
 
+## Dependency maintenance
+
+Dependabot checks frontend npm packages, backend Maven dependencies, both Dockerfiles, and GitHub Actions weekly. The configuration in `.github/dependabot.yml` groups minor and patch updates within each ecosystem and keeps major updates separate. Each entry allows two open version PRs. GitHub's repository settings control grouped security updates independently of the weekly schedule and its PR limits.
+
+Review the affected manifests, lockfiles, and release notes. Check CI before merging. If a group fails, isolate the incompatible package and test it separately. Prioritize security fixes over routine updates.
+
 ## Local Services
 
 Frontend:
